@@ -4,8 +4,11 @@
   "version": "0.2.2",
   "author": "chris.calo@gmail.com",
   "main": "index.js",
+  "scripts": {
+    "test": "node --test test/no-fallback.test.js"
+  },
   "dependencies": {
-    "express": "^4.17.3"
+    "express": "^5.3.0"
   },
   "repository": {
     "type": "git",
@@ -20,8 +23,5 @@
   "bugs": {
     "url": "https://github.com/chriscalo/vite-plugin-no-fallback/issues"
   },
-  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme",
-  "overrides": {
-    "proxy-addr": "^2.0.8"
-  }
+  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme"
 }
