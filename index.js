@@ -1,8 +1,8 @@
-const express = require("express");
-const { join } = require("path");
-const { readFile } = require("fs/promises");
+import express from "express";
+import { join } from "node:path";
+import { readFile } from "node:fs/promises";
 
-function noFallback() {
+export function noFallback() {
   return {
     name: "no-fallback",
     configureServer(server) {
@@ -75,7 +75,3 @@ async function getIndexHtml(root, path) {
   const indexPath = join(root, path, "index.html");
   return readFile(indexPath, "utf-8");
 }
-
-module.exports = {
-  noFallback,
-};

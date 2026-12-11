@@ -3,7 +3,10 @@
   "description": "Removes Vite's SPA fallback",
   "version": "0.2.2",
   "author": "chris.calo@gmail.com",
-  "main": "index.js",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
   "scripts": {
     "test": "node --test test/no-fallback.test.js"
   },

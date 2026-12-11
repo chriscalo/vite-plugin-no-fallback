@@ -1,10 +1,18 @@
-const { describe, it, before, after } = require("node:test");
-const assert = require("node:assert/strict");
-const http = require("node:http");
-const { resolve } = require("node:path");
-const { noFallback } = require("..");
+import { describe, it, before, after } from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+import { fileURLToPath } from "node:url";
+import { noFallback } from "vite-plugin-no-fallback";
 
-const root = resolve(__dirname, "fixtures", "root");
+const root = fileURLToPath(new URL("fixtures/root", import.meta.url));
+
+// What the responses are checked against.
+const MIDDLEWARE_MODE_ERROR = /only works in middlewareMode/;
+const HTML_CONTENT_TYPE = /^text\/html/;
+const HOME_PAGE_BODY = /<body>home<\/body>/;
+const ABOUT_PAGE_BODY = /<body>about<\/body>/;
+const TRANSFORMED_ROOT = /<!-- transformed \/ -->/;
+const TRANSFORMED_ABOUT_WITH_QUERY = /<!-- transformed \/about\/\?tab=team -->/;
 
 // A stand-in for the parts of Vite's dev server the plugin uses: its config,
 // its connect middleware stack, and transformIndexHtml().
@@ -86,7 +94,7 @@ describe("noFallback()", () => {
   it("only works in middleware mode", () => {
     assert.throws(
       () => noFallback().configureServer(fakeViteServer({ middlewareMode: false })),
-      /only works in middlewareMode/,
+      MIDDLEWARE_MODE_ERROR,
     );
   });
   
@@ -113,25 +121,25 @@ describe("noFallback()", () => {
     it("serves a folder's index.html, transformed by Vite, with the configured headers", async () => {
       const res = await get(app, "/");
       assert.equal(res.status, 200);
-      assert.match(res.headers["content-type"], /^text\/html/);
+      assert.match(res.headers["content-type"], HTML_CONTENT_TYPE);
       assert.equal(res.headers["x-test"], "yes");
-      assert.match(res.body, /<body>home<\/body>/);
-      assert.match(res.body, /<!-- transformed \/ -->/);
+      assert.match(res.body, HOME_PAGE_BODY);
+      assert.match(res.body, TRANSFORMED_ROOT);
     });
     
     it("serves a nested folder's index.html, with or without a trailing slash", async () => {
       for (const path of ["/about/", "/about"]) {
         const res = await get(app, path);
         assert.equal(res.status, 200, path);
-        assert.match(res.body, /<body>about<\/body>/);
+        assert.match(res.body, ABOUT_PAGE_BODY);
       }
     });
     
     it("ignores the query string when finding index.html", async () => {
       const res = await get(app, "/about/?tab=team");
       assert.equal(res.status, 200);
-      assert.match(res.body, /<body>about<\/body>/);
-      assert.match(res.body, /<!-- transformed \/about\/\?tab=team -->/);
+      assert.match(res.body, ABOUT_PAGE_BODY);
+      assert.match(res.body, TRANSFORMED_ABOUT_WITH_QUERY);
     });
     
     it("passes requests with no index.html on to the next middleware", async () => {
@@ -148,7 +156,7 @@ describe("noFallback()", () => {
     try {
       const res = await get(app, "/");
       assert.equal(res.status, 200);
-      assert.match(res.body, /<body>home<\/body>/);
+      assert.match(res.body, HOME_PAGE_BODY);
     } finally {
       app.close();
     }
