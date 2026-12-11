@@ -20,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/chriscalo/vite-plugin-no-fallback/issues"
   },
-  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme"
+  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme",
+  "overrides": {
+    "proxy-addr": "^2.0.8"
+  }
 }
