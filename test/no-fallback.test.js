@@ -2,7 +2,7 @@ import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { fileURLToPath } from "node:url";
-import { noFallback } from "../index.js";
+import { noFallback } from "vite-plugin-no-fallback";
 
 const root = fileURLToPath(new URL("fixtures/root", import.meta.url));
 
