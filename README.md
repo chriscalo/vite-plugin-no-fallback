@@ -16,7 +16,7 @@ middlewares to serve any requests that the vite dev server doesn't handle.
 npm i --save-dev vite-plugin-no-fallback
 ```
 
-The plugin is an ES module and uses Express 5 internally, which needs Node.js 18
+The plugin is an ES module, uses Express 5 internally, and needs Node.js 24.14
 or later.
 
 

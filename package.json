@@ -26,5 +26,11 @@
   "bugs": {
     "url": "https://github.com/chriscalo/vite-plugin-no-fallback/issues"
   },
-  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme"
+  "homepage": "https://github.com/chriscalo/vite-plugin-no-fallback#readme",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "volta": {
+    "node": "24.24.0"
+  }
 }
