@@ -17,7 +17,7 @@ npm i --save-dev vite-plugin-no-fallback
 ```
 
 The plugin is an ES module, uses Express 5 internally, and needs Node.js 24.14
-or later.
+or later (on Node.js 25, 25.4 or later).
 
 
 ## Usage
